@@ -250,8 +250,9 @@ final class CodecAndModelTests: XCTestCase {
                 "Single theme \(theme) must satisfy WCAG AA"
             )
             XCTAssertGreaterThanOrEqual(
-                RGBAColor.contrast(palette.primary, RGBAColor.white),
-                3.0
+                RGBAColor.contrast(palette.secondary, palette.onPrimary),
+                4.5,
+                "Single theme \(theme) secondary must satisfy WCAG AA"
             )
         }
 

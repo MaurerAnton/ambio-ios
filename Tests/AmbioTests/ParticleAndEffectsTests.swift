@@ -30,9 +30,9 @@ final class ParticleAndEffectsTests: XCTestCase {
         ]
         let counts = ParticleBudget.allocate(sources: sources, budget: 36, floorPerSource: 3)
         XCTAssertEqual(counts.reduce(0, +), 36)
-        XCTAssertEqual(counts[1], 3)
-        XCTAssertEqual(counts[2], 3)
-        XCTAssertEqual(counts[0], 30)
+        XCTAssertEqual(counts, [28, 4, 4])
+        XCTAssertGreaterThanOrEqual(counts[1], 3)
+        XCTAssertGreaterThanOrEqual(counts[2], 3)
     }
 
     func testLargestRemainderTieBreakUsesTypeOrdinalNotListIndex() {

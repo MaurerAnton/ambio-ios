@@ -165,7 +165,7 @@ public final class HomeViewModel {
         soundRepository.onChange = { [weak self] in
             self?.reloadMixes()
         }
-        preferencesRepository.onPreferencesChanged = { [weak self] prefs in
+        preferencesRepository.addObserver { [weak self] prefs in
             self?.applyPreferences(prefs)
         }
     }

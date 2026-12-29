@@ -198,14 +198,12 @@ public struct MixesLibraryView: View {
 
     private func saveSheet(palette: AmbioPalette) -> some View {
         NavigationStack {
-            VStack(spacing: 18) {
+            VStack(spacing: 16) {
                 TextField("Mix name (e.g. Evening Rain)", text: $newMixName)
                     .textFieldStyle(.roundedBorder)
+                    .padding(.horizontal, 20)
+                    .padding(.top, 16)
                     .accessibilityIdentifier("newMixNameTextField")
-
-                Text("Saved Mix: \(coordinator.homeViewModel.encodeCurrentFocusMix())")
-                    .font(.caption)
-                    .foregroundStyle(Color.white.opacity(0.75))
 
                 Button("Save Preset") {
                     coordinator.mixesViewModel.saveMix(
@@ -219,11 +217,16 @@ public struct MixesLibraryView: View {
                 .padding(.vertical, 12)
                 .background(RoundedRectangle(cornerRadius: 12).fill(palette.primary.swiftUIColor))
                 .foregroundStyle(palette.onPrimary.swiftUIColor)
+                .padding(.horizontal, 20)
                 .accessibilityIdentifier("confirmSaveMixButton")
+
+                Text("Saved Mix: \(coordinator.homeViewModel.encodeCurrentFocusMix())")
+                    .font(.caption)
+                    .foregroundStyle(Color.white.opacity(0.75))
 
                 Spacer()
             }
-            .padding(20)
+            .ignoresSafeArea(.keyboard, edges: .bottom)
             .background(palette.background.swiftUIColor.ignoresSafeArea())
             .navigationTitle("Save Soundscape Mix")
             .navigationBarTitleDisplayMode(.inline)

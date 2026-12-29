@@ -69,7 +69,7 @@ public protocol MediaPlaybackControllerProtocol: AnyObject {
 /// Native MediaPlayer + AVFoundation session & Now Playing controller with cached artwork rendering.
 /// Mirrors upstream `MixArtwork.kt` caching in `MixPlayer.setColors` and `AudioService.kt` session setup.
 @MainActor
-public final class MediaPlaybackController: MediaPlaybackControllerProtocol {
+public final class MediaPlaybackController: NSObject, MediaPlaybackControllerProtocol {
     public private(set) var currentMetadata: NowPlayingMetadata?
     public private(set) var registeredActions: [RemoteMediaAction] = []
     public private(set) var playbackState: MPNowPlayingPlaybackState = .stopped
@@ -81,7 +81,9 @@ public final class MediaPlaybackController: MediaPlaybackControllerProtocol {
     private var actionHandler: (@MainActor (RemoteMediaAction) -> Void)?
     private var audioSessionActive: Bool = false
 
-    public init() {}
+    public override init() {
+        super.init()
+    }
 
     /// Configures `AVAudioSession` for background ambient playback (`UIBackgroundModes: [audio]`).
     public func configureAudioSession() throws {

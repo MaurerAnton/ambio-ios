@@ -79,6 +79,7 @@ public struct SavedMix: Identifiable, Equatable, Hashable, Codable, Sendable {
 public protocol PreferencesRepositoryProtocol: AnyObject {
     var preferences: UserPreferences { get }
     var onPreferencesChanged: ((UserPreferences) -> Void)? { get set }
+    func addObserver(_ handler: @escaping (UserPreferences) -> Void)
     func setLastMix(encoded: String)
     func setVolume(volume: Float)
     func setLastTimerMinutes(minutes: Int)
@@ -99,11 +100,17 @@ public final class UserDefaultsPreferencesRepository: PreferencesRepositoryProto
     private let prefix: String
     @MainActor public private(set) var preferences: UserPreferences
     @MainActor public var onPreferencesChanged: ((UserPreferences) -> Void)?
+    @MainActor private var observers: [(UUID, (UserPreferences) -> Void)] = []
 
     public init(defaults: UserDefaults = .standard, keyPrefix: String = "ambio.") {
         self.defaults = defaults
         self.prefix = keyPrefix
         self.preferences = Self.load(from: defaults, prefix: keyPrefix)
+    }
+
+    @MainActor
+    public func addObserver(_ handler: @escaping (UserPreferences) -> Void) {
+        observers.append((UUID(), handler))
     }
 
     private static func load(from defaults: UserDefaults, prefix: String) -> UserPreferences {
@@ -154,11 +161,15 @@ public final class UserDefaultsPreferencesRepository: PreferencesRepositoryProto
         )
     }
 
+    @MainActor
     private func mutate(_ block: (inout UserPreferences) -> Void) {
         var updated = preferences
         block(&updated)
         preferences = updated
         onPreferencesChanged?(updated)
+        for (_, handler) in observers {
+            handler(updated)
+        }
     }
 
     public func setLastMix(encoded: String) {

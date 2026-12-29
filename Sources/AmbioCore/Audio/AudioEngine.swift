@@ -51,7 +51,10 @@ public enum MixArtwork {
     public static func encode(colors: MixColors) -> Data? {
         let size = sizePx
         let side = CGFloat(size)
-        let renderer = UIGraphicsImageRenderer(size: CGSize(width: side, height: side))
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1.0
+        format.opaque = true
+        let renderer = UIGraphicsImageRenderer(size: CGSize(width: side, height: side), format: format)
         let image = renderer.image { ctx in
             let cg = ctx.cgContext
             let baseColor = Self.uiColor(argb: colors.base)

@@ -380,7 +380,8 @@ final class SessionTimerAndHomeViewModelTests: XCTestCase {
 
     func testStatsViewModelAggregatesHistoryAndWeeklyPoints() {
         let h = makeHarness(lastMix: "rain")
-        let nowMs = Int64(h.clock.now.timeIntervalSince1970 * 1000)
+        let nowDate = Date()
+        let nowMs = Int64(nowDate.timeIntervalSince1970 * 1000)
         h.sessionRepo.saveSession(Session(soundId: "rain,cafe", durationMinutes: 25, completedAt: nowMs, wasCompleted: true))
         h.sessionRepo.saveSession(Session(soundId: "ocean", durationMinutes: 50, completedAt: nowMs - 86_400_000, wasCompleted: true))
 
@@ -392,7 +393,7 @@ final class SessionTimerAndHomeViewModelTests: XCTestCase {
         XCTAssertEqual(h.statsVM.uiState.insights.longestSessionMinutes, 50)
         XCTAssertEqual(h.statsVM.uiState.insights.averageSessionMinutes, 38)
 
-        let weekly = h.statsVM.weeklyFocusPoints(referenceDate: h.clock.now)
+        let weekly = h.statsVM.weeklyFocusPoints(referenceDate: nowDate)
         XCTAssertEqual(weekly.count, 7)
         XCTAssertEqual(weekly.reduce(0) { $0 + $1.minutes }, 75)
 

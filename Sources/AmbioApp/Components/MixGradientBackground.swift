@@ -78,10 +78,7 @@ public struct AmbientEffectsCanvas: View {
             TimelineView(.animation(minimumInterval: 1.0 / 60.0)) { context in
                 Canvas { ctx, size in
                     guard size.width > 0, size.height > 0 else { return }
-                    let sources = mix.map { FieldSource(type: $0.sound.particleType, weight: $0.level) }
-                    let density: Float = 2.0
-                    let deltaMs = Float(max(0.0, min(100.0, context.date.timeIntervalSince(lastTick) * 1000.0)))
-                    _ = deltaMs
+                    _ = context.date
                     for particle in field.particles {
                         let alpha = Double(particle.baseAlpha * particle.lifeAlpha * field.intensity)
                         guard alpha > 0.01 else { continue }

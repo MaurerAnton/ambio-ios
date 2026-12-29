@@ -67,6 +67,10 @@ final class AmbioUITests: XCTestCase {
         nameField.tap()
         nameField.typeText("Focus Storm")
 
+        // Dismiss software keyboard if visible before tapping Save Preset
+        if app.keyboards.count > 0 {
+            app.keyboards.buttons["return"].tap()
+        }
         tapWhenHittable(app.buttons["confirmSaveMixButton"])
         XCTAssertTrue(app.buttons["loadPreset_Focus Storm"].waitForExistence(timeout: 5))
 

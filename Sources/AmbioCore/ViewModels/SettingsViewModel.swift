@@ -36,7 +36,7 @@ public final class SettingsViewModel {
             effectsEnabled: prefs.effectsEnabled,
             breakSoundEnabled: prefs.breakSoundEnabled
         )
-        preferencesRepository.onPreferencesChanged = { [weak self] updated in
+        preferencesRepository.addObserver { [weak self] updated in
             self?.apply(updated)
         }
     }

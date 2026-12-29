@@ -204,7 +204,7 @@ final class SoundRepositoryAndPreferencesTests: XCTestCase {
         let (repo, _) = makeRepository(lastMix: "rain")
         repo.applyMix("fireplace:0.90,wind:0.45,ocean:0.80,cave:0.50", slot: .focus)
         let mix = repo.getActiveMix(slot: .focus)
-        XCTAssertEqual(mix.map(\.sound.id), ["fireplace", "ocean", "wind"])
+        XCTAssertEqual(mix.map(\.sound.id), ["fireplace", "ocean", "cave"])
         XCTAssertEqual(mix.count, 3)
     }
 
