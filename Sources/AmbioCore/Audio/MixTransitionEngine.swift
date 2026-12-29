@@ -49,7 +49,7 @@ public struct MixGainCalculator: Equatable, Sendable {
     public static func totalPowerEnergy(trackLevels: [Float]) -> Float {
         guard !trackLevels.isEmpty else { return 0 }
         let bus = equalPowerBusGain(trackCount: trackLevels.count)
-        let sumSquares = trackLevels.reduce(0.0) { acc, lvl in
+        let sumSquares = trackLevels.reduce(Float(0.0)) { acc, lvl in
             let g = max(0.0, min(1.0, lvl)) * bus
             return acc + g * g
         }

@@ -9,6 +9,7 @@ public protocol SoundRepositoryProtocol: AnyObject {
     func getActiveMix(slot: MixSlot) -> [ActiveSound]
     func setSoundActive(_ soundId: String, active: Bool, slot: MixSlot)
     func setSoundLevel(_ soundId: String, level: Float, slot: MixSlot)
+    func applyMix(_ encoded: String, slot: MixSlot)
 }
 
 /// Exact port of upstream `SoundRepositoryImpl.kt`.
