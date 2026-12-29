@@ -193,7 +193,6 @@ public struct MixesLibraryView: View {
                         .stroke(palette.surfaceVariant.swiftUIColor, lineWidth: 1)
                 )
         )
-        .accessibilityIdentifier("presetRow_\(preset.name)")
     }
 
     private func saveSheet(palette: AmbioPalette) -> some View {
