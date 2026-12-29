@@ -16,6 +16,7 @@ public struct SoundPickerView: View {
     public let onSlotChange: (MixSlot) -> Void
     public let onApplyPreset: (SavedMix) -> Void
     public let presets: [SavedMix]
+    public let onClose: (() -> Void)?
 
     public init(
         sounds: [Sound],
@@ -29,7 +30,8 @@ public struct SoundPickerView: View {
         onLevelChange: @escaping (String, Float) -> Void,
         onLevelChangeFinished: @escaping (String) -> Void,
         onSlotChange: @escaping (MixSlot) -> Void,
-        onApplyPreset: @escaping (SavedMix) -> Void
+        onApplyPreset: @escaping (SavedMix) -> Void,
+        onClose: (() -> Void)? = nil
     ) {
         self.sounds = sounds
         self.activeMix = activeMix
@@ -43,15 +45,30 @@ public struct SoundPickerView: View {
         self.onLevelChangeFinished = onLevelChangeFinished
         self.onSlotChange = onSlotChange
         self.onApplyPreset = onApplyPreset
+        self.onClose = onClose
     }
 
     public var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                Text("Select Sound")
-                    .font(.title2.weight(.bold))
-                    .foregroundStyle(Color.white)
-                    .accessibilityIdentifier("soundPickerTitle")
+                HStack {
+                    Text("Select Sound")
+                        .font(.title2.weight(.bold))
+                        .foregroundStyle(Color.white)
+                        .accessibilityIdentifier("soundPickerTitle")
+                    Spacer()
+                    if let onClose {
+                        Button("Done") {
+                            onClose()
+                        }
+                        .font(.subheadline.weight(.semibold))
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 7)
+                        .background(Capsule().fill(palette.primary.swiftUIColor))
+                        .foregroundStyle(palette.onPrimary.swiftUIColor)
+                        .accessibilityIdentifier("closeSoundPickerButton")
+                    }
+                }
 
                 if showSlotSwitch {
                     HStack(spacing: 8) {

@@ -52,8 +52,8 @@ final class AmbioUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["mixCountLabel"].waitForExistence(timeout: 5))
         XCTAssertEqual(app.staticTexts["mixCountLabel"].label, "3 / 3")
 
-        // Dismiss picker sheet by swiping down from top of sheet
-        app.swipeDown(velocity: .fast)
+        // Close picker sheet via Done button
+        tapWhenHittable(app.buttons["closeSoundPickerButton"])
         XCTAssertTrue(app.otherElements["homeScreen"].waitForExistence(timeout: 5))
         XCTAssertEqual(app.staticTexts["currentMixTitle"].label, "3 sounds")
 

@@ -84,7 +84,8 @@ public struct HomeScreen: View {
                         onLevelChange: { id, level in coordinator.homeViewModel.onEvent(.setSoundLevel(soundId: id, level: level)) },
                         onLevelChangeFinished: { id in coordinator.homeViewModel.onEvent(.soundLevelChangeFinished(soundId: id)) },
                         onSlotChange: { coordinator.homeViewModel.onEvent(.setPickerSlot($0)) },
-                        onApplyPreset: { coordinator.applyPreset($0) }
+                        onApplyPreset: { coordinator.applyPreset($0) },
+                        onClose: { coordinator.homeViewModel.onEvent(.hideSoundPicker) }
                     )
                 }
                 .presentationDetents([.large])

@@ -82,9 +82,12 @@ public final class StatsViewModel {
             )
         }
         let rawSessions = sessionRepository.getAllSessions()
+        let soundNamesById = Dictionary(
+            uniqueKeysWithValues: soundRepository.getAllSounds().map { ($0.id, $0.name) }
+        )
         let insights = FocusInsightsEngine.compute(
             sessions: rawSessions,
-            soundLookup: { [soundRepository] id in soundRepository.getSoundById(id)?.name }
+            soundLookup: { id in soundNamesById[id] }
         )
         uiState = StatsUiState(
             totalFocusMinutes: sessionRepository.getTotalFocusMinutes(),
