@@ -109,7 +109,7 @@ public struct AmbientEffectsCanvas: View {
                                 Path(ellipseIn: rect),
                                 with: .radialGradient(
                                     gradient,
-                                    center: CGPoint(x: particle.x, y: particle.y),
+                                    center: CGPoint(x: CGFloat(particle.x), y: CGFloat(particle.y)),
                                     startRadius: 0,
                                     endRadius: CGFloat(max(1, particle.radiusPx))
                                 )
