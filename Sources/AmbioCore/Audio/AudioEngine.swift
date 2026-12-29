@@ -238,10 +238,10 @@ public final class AmbientAudioEngine: NSObject, AudioEngineProtocol {
     private var activeTracks: [String: TrackNode] = [:]
     private var retiringTracks: [String: TrackNode] = [:]
     private var busTarget: Float = 1.0
-    private var busDurationMs: Double = Self.fadeInDurationMs
+    private var busDurationMs: Double = 1500.0
     private var masterGain: Float = 1.0
     private var masterTarget: Float = 1.0
-    private var masterDurationMs: Double = Self.masterFadeInDurationMs
+    private var masterDurationMs: Double = 8000.0
     private var fadeTimer: Timer?
     private var pausedByInterruption: Bool = false
     private var audioSessionConfigured: Bool = false

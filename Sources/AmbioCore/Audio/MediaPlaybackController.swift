@@ -55,7 +55,7 @@ public enum RemoteMediaAction: Equatable, Sendable {
 public protocol MediaPlaybackControllerProtocol: AnyObject {
     var currentMetadata: NowPlayingMetadata? { get }
     var registeredActions: [RemoteMediaAction] { get }
-    var playbackState: MPNowPlayingInfoCenter.PlaybackState { get }
+    var playbackState: MPNowPlayingPlaybackState { get }
     var cachedArtworkData: Data? { get }
     var artworkRenderCount: Int { get }
 
@@ -72,7 +72,7 @@ public protocol MediaPlaybackControllerProtocol: AnyObject {
 public final class MediaPlaybackController: MediaPlaybackControllerProtocol {
     public private(set) var currentMetadata: NowPlayingMetadata?
     public private(set) var registeredActions: [RemoteMediaAction] = []
-    public private(set) var playbackState: MPNowPlayingInfoCenter.PlaybackState = .stopped
+    public private(set) var playbackState: MPNowPlayingPlaybackState = .stopped
     public private(set) var cachedArtworkData: Data?
     public private(set) var artworkRenderCount: Int = 0
 

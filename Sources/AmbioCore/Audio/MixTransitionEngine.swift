@@ -69,7 +69,7 @@ public struct MixCrossfadeState: Equatable, Sendable {
         fromSoundIds: [String],
         toSoundIds: [String],
         progress: Float = 0,
-        durationMs: Double = AmbientAudioEngine.fadeInDurationMs
+        durationMs: Double = 1500.0
     ) {
         self.fromSoundIds = fromSoundIds
         self.toSoundIds = toSoundIds
