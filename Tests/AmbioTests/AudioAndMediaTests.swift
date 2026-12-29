@@ -2,6 +2,7 @@
 import XCTest
 import AVFoundation
 import MediaPlayer
+import UIKit
 @testable import AmbioCore
 
 @MainActor
