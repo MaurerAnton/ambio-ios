@@ -139,6 +139,7 @@ public struct StatsScreen: View {
         } message: {
             Text("This focus session will be permanently removed from your history. This can't be undone.")
         }
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("statsScreen")
     }
 

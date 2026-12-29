@@ -91,6 +91,7 @@ public struct AboutCreditsScreen: View {
                 }
             }
         }
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("aboutScreen")
     }
 

@@ -46,16 +46,14 @@ final class AmbioUITests: XCTestCase {
         openPicker.tap()
 
         XCTAssertTrue(app.staticTexts["soundPickerTitle"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.buttons["soundCard_fireplace"].waitForExistence(timeout: 5))
-        app.buttons["soundCard_fireplace"].tap()
-        XCTAssertTrue(app.buttons["soundCard_ocean"].waitForExistence(timeout: 5))
-        app.buttons["soundCard_ocean"].tap()
+        tapWhenHittable(app.buttons["soundCard_fireplace"])
+        tapWhenHittable(app.buttons["soundCard_ocean"])
 
         XCTAssertTrue(app.staticTexts["mixCountLabel"].waitForExistence(timeout: 5))
         XCTAssertEqual(app.staticTexts["mixCountLabel"].label, "3 / 3")
 
-        // Dismiss picker sheet by swiping down
-        app.swipeDown()
+        // Dismiss picker sheet by swiping down from top of sheet
+        app.swipeDown(velocity: .fast)
         XCTAssertTrue(app.otherElements["homeScreen"].waitForExistence(timeout: 5))
         XCTAssertEqual(app.staticTexts["currentMixTitle"].label, "3 sounds")
 

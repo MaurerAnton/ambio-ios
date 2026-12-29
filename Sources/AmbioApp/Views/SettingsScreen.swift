@@ -93,6 +93,7 @@ public struct SettingsScreen: View {
                 }
             }
         }
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("settingsScreen")
     }
 

@@ -81,6 +81,7 @@ public struct MixesLibraryView: View {
                 renameTarget = nil
             }
         }
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("mixesLibraryScreen")
     }
 

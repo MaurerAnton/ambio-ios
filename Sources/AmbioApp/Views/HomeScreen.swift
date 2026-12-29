@@ -111,6 +111,7 @@ public struct HomeScreen: View {
             }
         }
         .preferredColorScheme(.dark)
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("homeScreen")
     }
 

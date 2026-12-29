@@ -84,6 +84,7 @@ public struct SaveSessionUseCase {
 }
 
 /// Mirrors upstream `DeleteSessionUseCase`.
+@MainActor
 public struct DeleteSessionUseCase {
     private let sessionRepository: SessionRepositoryProtocol
     public init(sessionRepository: SessionRepositoryProtocol) {
@@ -95,6 +96,7 @@ public struct DeleteSessionUseCase {
 }
 
 /// Mirrors upstream `GetSessionStatsUseCase`.
+@MainActor
 public struct GetSessionStatsUseCase {
     private let sessionRepository: SessionRepositoryProtocol
     public init(sessionRepository: SessionRepositoryProtocol) {
@@ -109,6 +111,7 @@ public struct GetSessionStatsUseCase {
 }
 
 /// Mirrors upstream `GetSessionHistoryUseCase`.
+@MainActor
 public struct GetSessionHistoryUseCase {
     private let sessionRepository: SessionRepositoryProtocol
     public init(sessionRepository: SessionRepositoryProtocol) {
@@ -120,6 +123,7 @@ public struct GetSessionHistoryUseCase {
 }
 
 /// Mirrors upstream `GetSoundsUseCase`.
+@MainActor
 public struct GetSoundsUseCase {
     private let soundRepository: SoundRepositoryProtocol
     public init(soundRepository: SoundRepositoryProtocol) {
@@ -131,6 +135,7 @@ public struct GetSoundsUseCase {
 }
 
 /// Mirrors upstream `GetActiveMixUseCase`.
+@MainActor
 public struct GetActiveMixUseCase {
     private let soundRepository: SoundRepositoryProtocol
     public init(soundRepository: SoundRepositoryProtocol) {
